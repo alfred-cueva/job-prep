@@ -11,7 +11,7 @@ python3 build.py    # problems.json -> notebooks/, site/*.json, README stage tab
 python3 check.py    # executes every notebook; prints ALL OK or the failing tests
 ```
 
-Only numpy is needed. Problems are NumPy / pure Python by design (no torch), so they run anywhere, including a fresh Colab.
+Only numpy is needed, plus PyTorch for R8 (preinstalled in Colab). Problems are NumPy / pure Python by design (no torch), so they run anywhere, including a fresh Colab.
 
 ## Rules
 

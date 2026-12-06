@@ -124,9 +124,9 @@ pre .k{color:var(--acc);font-weight:500}
 
 <section class="band"><div class="wrap">
 <h1>NumPy to Transformers</h1>
-<p class="lede">Everything for the ML coding loop in one place: 86 problems with starter code, tests, and solutions in roadmap order, what the interview guides say to prepare, reported rounds, and a verbal question bank. Tick a problem once you can write it without notes.</p>
+<p class="lede">Everything for the ML coding loop in one place: 88 problems with starter code, tests, and solutions in roadmap order, what the interview guides say to prepare, reported rounds, and a verbal question bank. Tick a problem once you can write it without notes.</p>
 <ol class="route" id="route"></ol>
-<div class="total"><span><strong id="tot">0</strong> of <span id="totn">86</span> problems written cold</span><button id="reset">Clear ticks</button></div>
+<div class="total"><span><strong id="tot">0</strong> of <span id="totn">88</span> problems written cold</span><button id="reset">Clear ticks</button></div>
 </div></section>
 
 <section class="band rule"><div class="wrap duo">
@@ -247,9 +247,9 @@ const COVER = [
  ['Nishanth Kumar: NumPy and PyTorch coding list', [['einsum, pairwise distances', 'E1'], ['K means', '#5'], ['KNN', '#9'], ['Logistic regression', '#3'], ['MLP softmax', '#17'], ['MLP MSE', 'E2'], ['2D conv', '#16'], ['ViT layer', '#29'], ['Single head fwd and bwd', '#32'], ['Multi head', '#25'], ['BPE', 'E4'], ['Embedding', 'E5'], ['Transformer block', '#31'], ['KV cache', 'E7'], ['RoPE', 'E6'], ['PID', 'R3'], ['Impedance', 'R4']]],
  ['Alisa Liu and Yuan Meng', [['Decoding strategies', 'E10'], ['Backward pass in NumPy', '#32'], ['Transformer as muscle memory', '#31'], ['AUC and nDCG', 'E11']]],
  ['Your robotics list', [['2D IK on paper', 'R1'], ['Real time IK controller', 'R2'], ['Impedance', 'R4'], ['CNN in NumPy', '#15'], ['VAE', '#30'], ['Training loop', 'E3'], ['DDPM and flow matching', 'E9'], ['Augmentations', 'R5'], ['Pick and place success', 'R6']]],
- ['Reported Tesla rounds', [['Conv2D and params', '#16'], ['Conv2D no NumPy', 'E12'], ['K means and memory', '#5'], ['Attention backward', '#32'], ['Masked cross entropy', '#19'], ['RL: REINFORCE', '#20'], ['RL: DQN', '#26'], ['MoE layer', 'E13'], ['Tensor parallel MLP', 'E14'], ['FLOPs and memory', 'E15'], ['ε vs v prediction', 'E19']]],
+ ['Reported Tesla rounds', [['Conv2D and params', '#16'], ['Conv2D no NumPy', 'E12'], ['K means and memory', '#5'], ['Attention backward', '#32'], ['Masked cross entropy', '#19'], ['RL: REINFORCE', '#20'], ['RL: DQN', '#26'], ['MoE layer', 'E13'], ['Tensor parallel MLP', 'E14'], ['FLOPs and memory', 'E15'], ['ε vs v prediction', 'E19'], ['Autopilot frame selection', 'E20']]],
  ['Tesla LeetCode company list (your Notion links)', [['Merge intervals', 'L1'], ['3Sum', 'L5'], ['Longest substring', 'L6'], ['Course schedule', 'L11'], ['Top k frequent', 'L12'], ['Two Sum, stock, max subarray', 'L14'], ['Parentheses, calculator', 'L15'], ['Trapping rain water', 'L16'], ['Islands, shortest bridge', 'L17'], ['Word ladder, snakes and ladders', 'L18'], ['Reorganize string', 'L19'], ['Letter combinations', 'L20'], ['LRU cache, circular queue', 'L21'], ['Rectangle area', 'L22'], ['UTF 8 validation', 'L23'], ['Recipes', 'L24'], ['Building H2O', 'P3']]],
- ['Reported OpenAI and Google DeepMind rounds', [['1 NN as a network', 'E17'], ['Infection grid', 'E18'], ['Planner and controller', 'R7'], ['Count squares', 'L13']]]
+ ['Reported OpenAI, Google DeepMind, and Nvidia rounds', [['1 NN as a network', 'E17'], ['Infection grid', 'E18'], ['Planner and controller', 'R7'], ['Count squares', 'L13'], ['3 link arm IK', 'R8']]]
 ];
 
 const FAST = [['Tensor Puzzles 1 to 12, then einsum drills', 'E1'], ['Conv2D with shapes and parameter counts, NumPy and no NumPy', '#16'], ['Attention forward and backward with a gradient check', '#32'], ['Masked cross entropy, single and batched', '#19'], ['Multi head causal attention and one transformer block', '#31'], ['K means with the expansion and your own tests', '#5'], ['MoE layer: the loop, then vectorized dispatch', 'E13'], ['Transformer FLOPs, params, and memory, out loud', 'E15'], ['REINFORCE and DQN end to end', '#20'], ['Twenty verbal questions a day, out loud', null]];
@@ -261,13 +261,15 @@ const ROUNDS = [
  ['Tesla', 'Onsite coding', 'Shard a small MLP across ranks and say what is communicated where: split output features and all gather after each layer, or pair a column parallel first layer with a row parallel second so the MLP needs one all reduce.', [['Tensor parallel MLP', 'E14']]],
  ['Tesla', 'Onsite coding', 'Multi head self attention from scratch, then FLOPs and memory: attention vs MLP per layer, checkpoint size by dtype, Adam state, KV cache per token.', [['Multi head', '#25'], ['FLOPs and memory', 'E15']]],
  ['Tesla', 'Whiteboard', 'Diffusion: the one step and closed form forward process, then ε prediction vs v prediction and why ε is ill conditioned near pure noise.', [['Parameterizations', 'E19'], ['DDPM', 'E9']]],
+ ['Tesla', 'Autopilot coding', 'Pick the frame of a drive closest to each requested distance travelled back along the path (cumulative arc length, -1 past a 1 m tolerance), then the same for a padded batch with no Python loops.', [['Frame selection', 'E20']]],
  ['Tesla', 'Hiring manager', 'Draw the whole robot learning training system: collection, ingestion, QA and QC, episode store, pretraining, post-training, RL, evaluation, deployment, and the flywheel back to collection.', [['Verbal bank', 'bank']]],
  ['Tesla', 'Research', 'Deep dive on one of your papers: problem, method, design choices, ablations, what you would do differently, how it scales.', [['Verbal bank', 'bank']]],
  ['Google DeepMind', 'Coding', 'Gridworld: a double integrator plant, a BFS path planner, and a controller that inverts the plant update to land on each waypoint.', [['Planner and controller', 'R7']]],
  ['Google DeepMind', 'Coding', 'Count every all ones square in a 0/1 grid.', [['Count squares', 'L13']]],
  ['Nvidia', 'Design', 'A data pipeline for a million hours of human video: ingest, process, QC, and tie data quality to model performance. How do you know a QC rule helped?', [['Verbal bank', 'bank']]],
  ['Nvidia', 'Research', 'Deep dive on one of your papers. Same prep as the Tesla research chat.', [['Verbal bank', 'bank']]],
- ['Nvidia', 'Coding', 'Multi head self attention from scratch, with the same FLOPs and memory follow ups as Tesla.', [['Multi head', '#25'], ['FLOPs and memory', 'E15']]]
+ ['Nvidia', 'Coding', 'Multi head self attention from scratch, with the same FLOPs and memory follow ups as Tesla.', [['Multi head', '#25'], ['FLOPs and memory', 'E15']]],
+ ['Nvidia', 'Robotics coding', 'From a slide of a 3 link planar arm, p = f(θ1, θ2, θ3) and its 2 × 3 Jacobian: a PyTorch autograd warm up, forward kinematics and the Jacobian, IK with the pseudo inverse, then IK with Adam through autograd.', [['3 link arm IK', 'R8']]]
 ];
 
 const MIX = [['Coding', 50], ['ML design', 15], ['Conceptual', 15], ['Research', 10], ['Behavioral', 10]];
