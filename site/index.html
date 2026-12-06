@@ -1,0 +1,385 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>NumPy to Transformers</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, one study hub to come back to daily
+   IDEA a transit line: ten stations from NumPy to robotics, each filling as problems get ticked
+   PICTURE the route band with live progress, then the guide coverage map of chips
+   COLOUR white ground, black ink, mint field #b8f5d0 for done states and the start panel
+   TYPE Space Grotesk 700 display + Inter text + JetBrains Mono code
+   LAYOUT laptop: title and route, start panel beside guide coverage; stage bands with problem rows (meta left, statement and code right); phone: all stacked, route vertical */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c0d0d);--ink:light-dark(#0c0d0d,#eef2f0);--mute:light-dark(#545c58,#a3aca7);--line:light-dark(#e2e6e4,#262b29);--panel:light-dark(#f5f7f6,#141716);--mint:light-dark(#b8f5d0,#0f2a1f);--mink:light-dark(#0c0d0d,#b8f5d0);--acc:light-dark(#0a7a52,#7ee8b0)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(24px,3vw,32px)}
+h3{font-size:18px}
+p{margin:0 0 10px}
+a{color:var(--ink);text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover{color:var(--acc)}
+code,pre{font-family:"JetBrains Mono",ui-monospace,monospace}
+code{font-size:.88em;background:var(--panel);padding:1px 5px;border-radius:4px}
+.band{padding-block:clamp(26px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.rule{border-top:1px solid var(--line)}
+.lede{color:var(--mute);font-size:17px;max-width:66ch;margin-top:12px}
+.route{position:relative;display:grid;grid-template-columns:repeat(var(--n,11),minmax(0,1fr));gap:6px;margin-top:30px;list-style:none;padding:0}
+.route::before{content:"";position:absolute;left:4%;right:4%;top:21px;height:6px;border-radius:3px;background:var(--line)}
+.route li{position:relative;text-align:center}
+.route a{text-decoration:none;display:block;color:var(--ink)}
+.dot{width:48px;height:48px;margin:0 auto 10px;border-radius:50%;border:3px solid var(--ink);background:var(--bg);display:grid;place-items:center;font:700 17px "Space Grotesk",sans-serif;position:relative;overflow:hidden}
+.dot i{position:absolute;left:0;right:0;bottom:0;background:var(--mint);transition:height .3s}
+.dot span{position:relative}
+.route b{display:block;font:600 14px/1.2 "Space Grotesk",sans-serif}
+.route small{color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
+.total{display:flex;gap:12px 20px;flex-wrap:wrap;align-items:center;margin-top:22px;font-size:15px;color:var(--mute)}
+.total strong{font:700 30px "Space Grotesk",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+button{font:500 14px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px;min-height:40px;padding:0 13px;cursor:pointer}
+button:hover{background:var(--panel)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button.go{background:var(--ink);color:var(--bg);border-color:transparent}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(18px,3vw,36px)}
+.start{background:var(--mint);color:var(--mink);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.start a{color:var(--mink)}
+.start ol{margin:0;padding-left:20px}
+.start li{margin-bottom:6px}
+.start button.go{background:var(--mink);color:var(--mint);align-self:flex-start}
+.colabs{display:flex;flex-wrap:wrap;gap:8px}
+.colabs a,.stagenb a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:9px;border:1px solid currentColor;text-decoration:none;font:600 14px Inter,sans-serif}
+.start .colabs a.go{background:var(--mink);color:var(--mint);border-color:transparent}
+.start #dl{align-self:flex-start;background:transparent;color:var(--mink);border-color:var(--mink)}
+.stagenb{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.stagenb a:first-child{background:var(--ink);color:var(--bg);border-color:transparent}
+.msg{font-size:14px;min-height:1.4em}
+.mix{display:flex;height:40px;border-radius:8px;overflow:hidden;margin:10px 0 6px}
+.mix div{display:grid;place-items:center;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;color:var(--bg)}
+.mixkey{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13.5px;color:var(--mute);margin-bottom:18px}
+.cov{margin-bottom:16px}
+.cov h3{font-size:15px;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:13.5px;text-decoration:none;color:var(--ink);background:var(--bg)}
+.chip em{font-style:normal;color:var(--mute);font-size:12.5px}
+.chip.done{background:var(--mint);border-color:transparent;color:var(--mink)}
+.chip.done em{color:var(--mink)}
+.fast{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 28px;counter-reset:f}
+.fast li{counter-increment:f;display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.fast li::before{content:counter(f);font:700 18px "Space Grotesk",sans-serif;color:var(--acc)}
+.km{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:16px 0}
+.km div{border-top:3px solid var(--ink);padding-top:10px;font-size:15px}
+blockquote{margin:0;padding:16px 18px;background:var(--panel);border-radius:12px;font-size:15.5px}
+blockquote b{display:block;font-family:"Space Grotesk",sans-serif;margin-bottom:4px}
+.shead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(18px,3vw,36px);align-items:start;margin-bottom:18px}
+.shead .n{font:700 40px "Space Grotesk",sans-serif;color:var(--acc);line-height:1;margin-right:12px}
+.shead h2{display:flex;align-items:baseline;flex-wrap:wrap}
+.smd{color:var(--mute);font-size:15px;margin-top:10px}
+.side{background:var(--panel);border-radius:12px;padding:16px 18px}
+.side h3{font-size:14px;color:var(--mute);font-family:Inter,sans-serif;font-weight:600;letter-spacing:0;margin-bottom:8px}
+.res{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.res li{font-size:14.5px}
+.res li span{display:block;color:var(--mute);font-size:13.5px}
+.prob{display:grid;grid-template-columns:230px minmax(0,1fr);gap:8px 24px;padding:16px 0;border-top:1px solid var(--line)}
+.pmeta{display:flex;flex-direction:column;gap:6px}
+.pid{font:700 15px "Space Grotesk",sans-serif;color:var(--acc)}
+.tick{display:flex;gap:8px;align-items:center;font-size:13.5px;color:var(--mute);cursor:pointer;margin-top:2px}
+.tick input{width:18px;height:18px;accent-color:var(--acc)}
+.prob.isdone h3{text-decoration:line-through;text-decoration-color:var(--acc);text-decoration-thickness:2px}
+.pmd{font-size:15px;max-width:78ch}
+.pmd p:last-child{margin-bottom:0}
+details.codebox{margin-top:10px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+details.codebox>summary{cursor:pointer;padding:9px 14px;font-size:14px;font-weight:600;background:var(--panel);list-style:none}
+details.codebox>summary::-webkit-details-marker{display:none}
+details.codebox>summary::before{content:"+ ";color:var(--mute)}
+details.codebox[open]>summary::before{content:"− "}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;border-top:1px solid var(--line);align-items:center}
+.tabs .sp{flex:1}
+.tabs button{min-height:34px;padding:0 10px;font-size:13px}
+pre{margin:0;padding:14px 16px;overflow-x:auto;font-size:13px;line-height:1.6;background:var(--bg);border-top:1px solid var(--line);max-height:560px;overflow-y:auto}
+pre .c{color:var(--mute)}
+pre .k{color:var(--acc);font-weight:500}
+.hidden-sol{padding:22px 16px;text-align:center;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.bank{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h3{font-size:16px;margin-bottom:2px}
+.card small{color:var(--mute);font-size:12.5px;display:block;margin-bottom:8px}
+.card ul{margin:0;padding-left:18px;font-size:14.5px}
+.card li{margin-bottom:4px}
+.foot{color:var(--mute);font-size:14px}
+.rounds{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.rounds li{display:grid;grid-template-columns:128px minmax(0,1fr);gap:4px 14px;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+.rounds .kind{font:500 13px/1.5 Inter,sans-serif;color:var(--mute)}
+.rounds .kind b{display:block;font:700 15px/1.3 "Space Grotesk",sans-serif;color:var(--acc)}
+.rounds .chips{margin-top:6px}
+.srcs{columns:2;column-gap:28px;font-size:14px;padding-left:18px}
+.srcs li{break-inside:avoid;margin-bottom:4px}
+@media(max-width:980px){.bank{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.duo,.shead,.km,.rounds{grid-template-columns:minmax(0,1fr)}.prob{grid-template-columns:minmax(0,1fr)}.pmeta{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:4px 12px}.fast{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.rounds li{grid-template-columns:minmax(0,1fr);gap:2px}.route{grid-template-columns:minmax(0,1fr);gap:0}.route::before{left:21px;right:auto;top:20px;bottom:20px;width:6px;height:auto}.route li{text-align:left}.route a{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:center;padding:5px 0}.dot{margin:0}.bank{grid-template-columns:minmax(0,1fr)}.srcs{columns:1}}
+</style>
+
+<section class="band"><div class="wrap">
+<h1>NumPy to Transformers</h1>
+<p class="lede">Everything for the ML coding loop in one place: 74 problems with starter code, tests, and solutions in roadmap order, what the interview guides say to prepare, reported rounds, and a verbal question bank. Tick a problem once you can write it without notes.</p>
+<ol class="route" id="route"></ol>
+<div class="total"><span><strong id="tot">0</strong> of <span id="totn">74</span> problems written cold</span><button id="reset">Clear ticks</button></div>
+</div></section>
+
+<section class="band rule"><div class="wrap duo">
+<div class="start">
+<h2>How to practice</h2>
+<ol>
+<li>Open a stage in Colab with its button below, or all problems in one notebook. Code a stage reuses from earlier stages is preloaded.</li>
+<li>File → Save a copy in Drive keeps your work. Run the helper cell first.</li>
+<li>Each test cell prints PASS, FAIL with the failing check, TODO, or ERROR. <code>summary()</code> at the end is the scoreboard.</li>
+<li>Or work from this page: open any problem's code, copy the starter and tests into a cell after the helper below.</li>
+<li>AI autocomplete off, timer on. Most reported rounds are 45 minutes.</li>
+</ol>
+<div class="colabs"><a class="go" href="https://colab.research.google.com/github/alfred-cueva/job-prep/blob/main/notebooks/ml_practice.ipynb">Open all in Colab</a><a href="https://colab.research.google.com/github/alfred-cueva/job-prep/blob/main/notebooks/ml_practice_solutions.ipynb">Solutions</a><a href="https://github.com/alfred-cueva/job-prep">Repo</a></div>
+<button id="dl">Download notebooks (.zip)</button>
+<div class="msg" id="dlmsg"></div>
+<details class="codebox" id="helper"><summary>Helper cell: num_grad, assert_close, run, summary</summary><div class="tabs"><span class="sp"></span><button class="cp" data-src="helpers">Copy</button></div><pre id="helperpre"></pre></details>
+</div>
+<div>
+<h2>What the guides say</h2>
+<p class="foot" style="margin-top:8px">Nishanth Kumar's interview mix as a robotics PhD, approximate share of rounds:</p>
+<div class="mix" id="mix"></div>
+<div class="mixkey" id="mixkey"></div>
+<div id="coverage"></div>
+</div>
+</div></section>
+
+<section class="band rule"><div class="wrap">
+<h2 style="margin-bottom:16px">If the interview is close</h2>
+<ol class="fast" id="fast"></ol>
+</div></section>
+
+<section class="band rule"><div class="wrap">
+<h2>Reported round: Tesla k means</h2>
+<div class="km">
+<div><b>Code kmeans.</b> Fill in <code>kmeans(points, n_clusters, centers=None)</code>, k means++ when no centers are given. <a href="#p-5">Problem #5</a>.</div>
+<div><b>Write your own tests.</b> Contract, separable blobs compared up to relabeling, K = 1, empty cluster, duplicate points, large offset.</div>
+<div><b>Optimize memory.</b> ‖x − c‖² = ‖x‖² + ‖c‖² − 2x·c turns an N×K×D temporary into N×K, about D times less.</div>
+</div>
+<blockquote><b>Say it in 30 seconds</b>The broadcast builds an N by K by D tensor just to reduce over D. Expanding the square gives two norm vectors and one matmul, so peak memory drops from NKD to NK and the work moves to BLAS. Clamp at zero for rounding, center the data against cancellation, drop ‖x‖² when only the argmin matters, and chunk over rows with running sums and counts if N×K still does not fit.</blockquote>
+<p class="foot" style="margin-top:12px">Live Lloyd's algorithm, a memory calculator, and the full follow up list: <a href="https://claude.ai/artifact/CL6gKUZdbqToYtFQGyuLGL">K Means Round Prep</a>.</p>
+</div></section>
+
+<section class="band rule"><div class="wrap">
+<h2>More reported rounds</h2>
+<p class="foot" style="margin-top:8px;max-width:70ch">Rounds reported from OpenAI, Tesla, Google DeepMind, and Nvidia loops, each linked to the problem or question that practises it.</p>
+<ol class="rounds" id="rounds"></ol>
+</div></section>
+
+<div id="stages"><section class="band rule"><div class="wrap"><p class="foot" id="loading">Loading problems…</p></div></section></div>
+
+<section class="band rule"><div class="wrap">
+<h2 style="margin-bottom:8px">Verbal question bank</h2>
+<p class="foot" style="max-width:70ch">Answer out loud in 60 to 90 seconds. Silvia: write your own flashcards, "writing your own cards is half the learning", and run mock interviews with an LLM.</p>
+<div class="bank" id="bank"></div>
+<div style="margin-top:20px">
+<blockquote><b>Mock interview prompt (Silvia's tip)</b><span id="mock">You are interviewing me for a [role] at [company]. This round is [ML coding / ML breadth / robotics system design]. I am an MS robotics student working on diffusion policies and RL fine tuning for humanoids. Ask one question at a time, wait for my answer, push on weak spots with follow ups, and at the end give blunt feedback and a score against a hire bar. Do not be flattering.</span></blockquote>
+<button id="copymock" style="margin-top:10px">Copy prompt</button>
+</div>
+</div></section>
+
+<section class="band rule"><div class="wrap">
+<h2 style="margin-bottom:12px">Guides this is built from</h2>
+<ul class="srcs">
+<li><a href="https://nishanthjkumar.com/blog/2026/Navigating-the-Industry-Job-Search-as-a-Robotics-PhD-in-2026/">Nishanth Kumar, industry job search as a robotics PhD</a></li>
+<li><a href="https://silviasapora.github.io/blog/ml-interviews.html">Silvia Sapora, ML job interviews guide</a></li>
+<li><a href="https://alisawuffles.github.io/blog/job-search/">Alisa Liu, notes on the industry job search</a></li>
+<li><a href="https://alisawuffles.notion.site/alisa-s-book-of-llms">Alisa Liu, book of LLMs</a></li>
+<li><a href="https://www.yuan-meng.com/posts/mle_interviews/">Yuan Meng, MLE interviews</a></li>
+<li><a href="https://huyenchip.com/ml-interviews-book/">Chip Huyen, ML interviews book</a></li>
+<li><a href="https://twopug.com/interview-prep/">twopug interview prep</a> and <a href="https://twopug.com/interview-prep-ml-grind/">ML grind</a></li>
+<li><a href="https://mimansajaiswal.github.io/posts/llm-ml-job-interviews-fall-2024-process/">Mimansa Jaiswal, LLM and ML interviews</a></li>
+<li><a href="https://natolambert.com/writing/ai-phd-job-hunt">Nathan Lambert, AI PhD job hunt</a></li>
+<li><a href="https://neuraprep.com/quiz/">NeuraPrep quiz</a> and <a href="https://www.interviews.chat/questions/machine-learning-engineer">interviews.chat</a></li>
+<li><a href="https://www.1point3acres.com/interview/thread/1163688">1point3acres, Tesla Autopilot AI Foundation screen</a> (login needed for details)</li>
+<li><a href="https://capd.mit.edu/resources/the-star-method-for-behavioral-interviews/">MIT CAPD, the STAR method</a></li>
+</ul>
+<p class="foot" style="margin-top:14px">Problems marked E, R, L, or P are additions from these guides, your robotics list, and reported rounds; #n matches your original 34 topic list. Ticks are saved in this browser only.</p>
+</div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+let store = null; try { store = window.localStorage; store.getItem('x'); } catch (e) { store = null; }
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+const mdr = s => esc(s).replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, '<a href="$2">$1</a>').replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').split(/\n\n+/).map(p => '<p>' + p.replace(/\n/g, '<br>') + '</p>').join('');
+const KW = /\b(def|class|return|for|in|if|elif|else|not|import|as|from|raise|assert|None|True|False|and|or|break|while|lambda|is|yield|continue|try|except)\b/g;
+function hl(src) { return src.split('\n').map(line => { let i = -1, q = 0; for (let j = 0; j < line.length; j++) { const ch = line[j]; if (ch === '"' || ch === "'") q ^= 1; else if (ch === '#' && !q) { i = j; break; } } const a = i < 0 ? line : line.slice(0, i), c = i < 0 ? '' : line.slice(i); return esc(a).replace(KW, '<span class="k">$1</span>') + (c ? '<span class="c">' + esc(c) + '</span>' : ''); }).join('\n'); }
+const pid = id => 'p-' + id.replace('#', '');
+const L = (u, t) => `<a href="${u}">${t}</a>`;
+const NB = (i, s, kind) => `https://colab.research.google.com/github/alfred-cueva/job-prep/blob/main/notebooks/${kind}/${String(i).padStart(2, '0')}_${encodeURIComponent(s.short.toLowerCase())}.ipynb`;
+
+let ticks = {};
+try { ticks = JSON.parse((store && store.getItem('rmTicks')) || '{}'); } catch (e) { ticks = {}; }
+for (const k of Object.keys(ticks)) if (/^\d+$/.test(k)) { if (ticks[k]) ticks['#' + k] = true; delete ticks[k]; }
+const save = () => { try { store && store.setItem('rmTicks', JSON.stringify(ticks)); } catch (e) {} };
+
+const RES = [
+ [[L('https://github.com/srush/Tensor-Puzzles', 'Tensor Puzzles'), 'Broadcasting and arange only. The bridge to tensor thinking.'], [L('https://twopug.com/interview-prep-ml-grind/', 'twopug ML grind'), 'einsum and shape suffix naming, recommended by Nishanth.'], [L('https://numpy.org/doc/stable/reference/generated/numpy.einsum.html', 'NumPy einsum docs'), ''], [L('https://github.com/rougier/numpy-100', '100 NumPy exercises'), 'Two and three star ones.']],
+ [[L('https://www.deep-ml.com/problems', 'Deep ML'), 'Silvia: some good problems, many not useful. Pick the classics.'], [L('https://cs229.stanford.edu/main_notes.pdf', 'CS229 notes'), 'Regularization, GLMs, generative learning.'], [L('https://claude.ai/artifact/CL6gKUZdbqToYtFQGyuLGL', 'K Means Round Prep'), 'Live demo and memory follow ups.']],
+ [[L('https://karpathy.ai/zero-to-hero.html', 'Karpathy, Zero to Hero'), 'micrograd, then makemore part 4: manual backprop through BatchNorm.'], [L('https://cs231n.github.io/optimization-2/', 'CS231n backprop notes'), 'Recommended by Alisa.'], [L('https://cs231n.github.io/assignments2025/assignment2', 'CS231n assignment 2'), 'FC nets, BatchNorm, Dropout, optimizers in NumPy.']],
+ [[L('https://cs231n.github.io/convolutional-networks/', 'CS231n conv notes'), 'Shape formulas and im2col.'], [L('https://cs231n.stanford.edu/assignments.html', 'CS231n assignments'), 'Naive conv forward and backward.']],
+ [[L('https://jalammar.github.io/illustrated-transformer/', 'Illustrated Transformer'), 'The picture first.'], [L('https://github.com/rasbt/LLMs-from-scratch', 'Raschka, LLMs from Scratch'), 'Chapter 3: self, causal, multi head.'], [L('https://web.stanford.edu/class/cs224n/readings/cs224n-self-attention-transformers-2023_draft.pdf', 'CS224n self attention notes'), 'Recommended by Alisa.'], [L('https://karpathy.ai/zero-to-hero.html', "Karpathy, Let's build GPT"), '']],
+ [[L('https://github.com/stanford-cs336/assignment1-basics', 'CS336 assignment 1'), 'Recommended by both Nishanth and Alisa: BPE to a trained transformer.'], [L('https://nlp.seas.harvard.edu/annotated-transformer', 'Annotated Transformer'), ''], [L('https://github.com/karpathy/nanoGPT', 'nanoGPT'), 'Read model.py end to end.'], [L('https://arxiv.org/abs/2205.14135', 'FlashAttention'), 'Algorithm 1 is the online softmax.'], [L('https://jax-ml.github.io/scaling-book/', 'How to Scale Your Model'), 'Silvia calls it excellent; parallelism questions.'], [L('https://github.com/karpathy/micrograd', 'micrograd'), 'For #34.']],
+ [[L('http://incompleteideas.net/book/the-book-2nd.html', 'Sutton and Barto'), 'Chapters 3, 4, 6.'], [L('https://spinningup.openai.com/en/latest/spinningup/rl_intro.html', 'Spinning Up'), 'Policy gradient derivation.'], [L('https://github.com/vwxyzjn/cleanrl', 'CleanRL'), 'dqn.py and ppo.py, line by line.'], [L('https://iclr-blog-track.github.io/2022/03/25/ppo-implementation-details/', '37 PPO implementation details'), ''], [L('https://ivison.id.au/2026/02/09/policy-gradient.html', 'Policy gradient for LMs'), 'From Alisa.'], [L('https://gitlostmurali.com/blog/grpo-intro', 'GRPO intro'), 'PPO vs GRPO, asked of Alisa.']],
+ [[L('https://lilianweng.github.io/posts/2018-08-12-vae/', 'Lilian Weng, VAEs'), ''], [L('https://arxiv.org/abs/1312.6114', 'Kingma and Welling'), ''], [L('https://www.youtube.com/watch?v=9eJQQVrUUoI&list=PL57nT7tSGAAXwjhDYcxEycx5W7YoSrZyt', 'MIT flow matching and diffusion lectures'), 'From Silvia: get the intuition.'], [L('https://arxiv.org/abs/2303.04137', 'Diffusion Policy'), 'How DDPM is used for actions.']],
+ [[L('https://hades.mech.northwestern.edu/index.php/Modern_Robotics', 'Modern Robotics (Lynch and Park)'), 'FK, IK, Jacobians, impedance control.'], [L('https://arxiv.org/abs/2410.24164', 'π0'), 'VLA with a flow matching action expert.'], [L('https://arxiv.org/abs/2503.14734', 'GR00T N1'), 'VLM System 2 plus DiT System 1.'], [L('https://robosuite.ai', 'robosuite'), 'Define a task, success check.'], [L('https://isaac-sim.github.io/IsaacLab/', 'Isaac Lab'), 'Task definition and randomization for sim to real.']],
+ [[L('https://neetcode.io/practice/practice/blind75', 'NeetCode Blind 75'), 'Silvia: at least this, mediums, optimal only.'], [L('https://leetcode.com/studyplan/leetcode-75/', 'LeetCode 75'), 'From Alisa.']],
+ [[L("https://docs.python.org/3/library/threading.html", "Python threading docs"), "Lock, RLock, Condition.wait_for, Event: the whole toolkit these rounds use."], [L("https://github.com/python/cpython/blob/main/Lib/queue.py", "CPython queue.py source"), "The real bounded queue: one mutex, two conditions. Read it after writing yours."], [L("https://docs.python.org/3/library/concurrent.futures.html", "concurrent.futures docs"), "ThreadPoolExecutor.map is the library version of parallel_map."], [L("https://docs.python.org/3/library/collections.html", "collections docs"), "deque, defaultdict, Counter, OrderedDict: the containers that should be automatic."]]
+];
+
+const COVER = [
+ ['Silvia Sapora: "if you can do all of these from scratch under time pressure, you are in good shape"', [['Transformer end to end', '#31'], ['Self attention', '#22'], ['Causal attention', '#23'], ['Cross attention', '#24'], ['Flash attention', '#33'], ['Attention backward', '#32'], ['MLP forward and backward', '#17'], ['SGD training loop', 'E3']]],
+ ['Nishanth Kumar: NumPy and PyTorch coding list', [['einsum, pairwise distances', 'E1'], ['K means', '#5'], ['KNN', '#9'], ['Logistic regression', '#3'], ['MLP softmax', '#17'], ['MLP MSE', 'E2'], ['2D conv', '#16'], ['ViT layer', '#29'], ['Single head fwd and bwd', '#32'], ['Multi head', '#25'], ['BPE', 'E4'], ['Embedding', 'E5'], ['Transformer block', '#31'], ['KV cache', 'E7'], ['RoPE', 'E6'], ['PID', 'R3'], ['Impedance', 'R4']]],
+ ['Alisa Liu and Yuan Meng', [['Decoding strategies', 'E10'], ['Backward pass in NumPy', '#32'], ['Transformer as muscle memory', '#31'], ['AUC and nDCG', 'E11']]],
+ ['Your robotics list', [['2D IK on paper', 'R1'], ['Real time IK controller', 'R2'], ['Impedance', 'R4'], ['CNN in NumPy', '#15'], ['VAE', '#30'], ['Training loop', 'E3'], ['DDPM and flow matching', 'E9'], ['Augmentations', 'R5'], ['Pick and place success', 'R6']]],
+ ['Reported Tesla rounds', [['Conv2D and params', '#16'], ['Conv2D no NumPy', 'E12'], ['K means and memory', '#5'], ['Attention backward', '#32'], ['Masked cross entropy', '#19'], ['RL: REINFORCE', '#20'], ['RL: DQN', '#26'], ['MoE layer', 'E13'], ['Tensor parallel MLP', 'E14'], ['FLOPs and memory', 'E15'], ['ε vs v prediction', 'E19']]],
+ ['Reported OpenAI and Google DeepMind rounds', [['1 NN as a network', 'E17'], ['Infection grid', 'E18'], ['Planner and controller', 'R7'], ['Count squares', 'L13']]]
+];
+
+const FAST = [['Tensor Puzzles 1 to 12, then einsum drills', 'E1'], ['Conv2D with shapes and parameter counts, NumPy and no NumPy', '#16'], ['Attention forward and backward with a gradient check', '#32'], ['Masked cross entropy, single and batched', '#19'], ['Multi head causal attention and one transformer block', '#31'], ['K means with the expansion and your own tests', '#5'], ['MoE layer: the loop, then vectorized dispatch', 'E13'], ['Transformer FLOPs, params, and memory, out loud', 'E15'], ['REINFORCE and DQN end to end', '#20'], ['Twenty verbal questions a day, out loud', null]];
+
+const ROUNDS = [
+ ['OpenAI', 'Coding', 'Write 1 nearest neighbour as a network forward pass: expand ‖q − x‖² so the nearest point is an argmax over one linear layer.', [['1 NN as a network', 'E17']]],
+ ['OpenAI', 'Coding', 'A healthy plant on a grid becomes infected when more than D of its neighbours are. Simulate until stable, then let immunity expire. One convolution per day.', [['Infection grid', 'E18']]],
+ ['Tesla', 'Phone screen', 'Mixture of experts layer in four stages: router with top k, vectorized dispatch checked against a loop, load balance loss and expert capacity, then as the FFN of a block.', [['MoE layer', 'E13']]],
+ ['Tesla', 'Onsite coding', 'Shard a small MLP across ranks and say what is communicated where: split output features and all gather after each layer, or pair a column parallel first layer with a row parallel second so the MLP needs one all reduce.', [['Tensor parallel MLP', 'E14']]],
+ ['Tesla', 'Onsite coding', 'Multi head self attention from scratch, then FLOPs and memory: attention vs MLP per layer, checkpoint size by dtype, Adam state, KV cache per token.', [['Multi head', '#25'], ['FLOPs and memory', 'E15']]],
+ ['Tesla', 'Whiteboard', 'Diffusion: the one step and closed form forward process, then ε prediction vs v prediction and why ε is ill conditioned near pure noise.', [['Parameterizations', 'E19'], ['DDPM', 'E9']]],
+ ['Tesla', 'Hiring manager', 'Draw the whole robot learning training system: collection, ingestion, QA and QC, episode store, pretraining, post-training, RL, evaluation, deployment, and the flywheel back to collection.', [['Verbal bank', 'bank']]],
+ ['Tesla', 'Research', 'Deep dive on one of your papers: problem, method, design choices, ablations, what you would do differently, how it scales.', [['Verbal bank', 'bank']]],
+ ['Google DeepMind', 'Coding', 'Gridworld: a double integrator plant, a BFS path planner, and a controller that inverts the plant update to land on each waypoint.', [['Planner and controller', 'R7']]],
+ ['Google DeepMind', 'Coding', 'Count every all ones square in a 0/1 grid.', [['Count squares', 'L13']]],
+ ['Nvidia', 'Design', 'A data pipeline for a million hours of human video: ingest, process, QC, and tie data quality to model performance. How do you know a QC rule helped?', [['Verbal bank', 'bank']]],
+ ['Nvidia', 'Research', 'Deep dive on one of your papers. Same prep as the Tesla research chat.', [['Verbal bank', 'bank']]],
+ ['Nvidia', 'Coding', 'Multi head self attention from scratch, with the same FLOPs and memory follow ups as Tesla.', [['Multi head', '#25'], ['FLOPs and memory', 'E15']]]
+];
+
+const MIX = [['Coding', 50], ['ML design', 15], ['Conceptual', 15], ['Research', 10], ['Behavioral', 10]];
+
+const BANK = [
+ ['General ML', 'Nishanth, Yuan Meng', ['Generative vs discriminative', 'Bias and variance; reading train and validation curves', 'L1 vs L2, early stopping, dropout', 'Gradients of sigmoid, BCE, softmax, NLL, normalization layers', 'Precision, recall, F1, ROC AUC', 'Entropy, cross entropy, KL', 'Vanishing and exploding gradients, initialization']],
+ ['Optimization', 'Nishanth, Silvia', ['SGD, momentum, RMSProp, Adam, AdamW', 'Why Adam needs bias correction', 'Cosine schedules and warmup', 'Mixed precision, gradient checkpointing']],
+ ['Transformers and LLMs', 'Silvia, Alisa, Nishanth, Tesla, Nvidia', ['FLOPs of attention vs MLP per layer; params ≈ 12D²; training ≈ 6ND', 'Checkpoint size and Adam state for a 7B model', 'Tensor vs pipeline parallel: what is communicated where', 'Why scale by √d', 'Attention cost; what flash attention changes', 'KV cache memory math', 'Positional encodings: sinusoidal, learned, RoPE, ALiBi', 'Pre vs post norm', 'MoE routing; tokenization and BPE', 'What is 5D parallelism?', 'LLM to VLM; quantization']],
+ ['Reinforcement learning', 'Nishanth, Silvia, Alisa', ['Policy gradient vs value based; on vs off policy', 'Write the Bellman backup; value vs policy iteration', 'Why a baseline keeps the gradient unbiased', 'Tabular and deep Q learning; why replay and a target net', 'PPO objective and why clip', 'PPO vs GRPO and GRPO failure modes; DPO; RLHF']],
+ ['Generative models', 'Silvia, Nishanth, Tesla', ['Write the one step and closed form forward process', 'ε vs v prediction: which is well conditioned near pure noise, and why', 'VAE ELBO and reparameterization', 'DDPM update; score functions', 'Flow matching vs diffusion, when to use each', 'Classifier free guidance; time embeddings', 'Diffusion policy']],
+ ['Robot learning', 'Nishanth, your list', ['How VLAs and world action models work (π0, GR00T)', 'Action chunking', 'Diffusion vs flow vs autoregressive actions', 'Behavior cloning vs RL; end to end vs modular', 'Data collection: teleop, UMI, VR, real to sim', 'Sensor tradeoffs: depth and IR vs stereo, wrist vs third person']],
+ ['Controls and kinematics', 'Your list, Nishanth', ['FK and IK; 2D IK on paper', 'How 6 DOF IK works: analytic wrists, Jacobian methods', 'Joint, Cartesian, impedance, admittance control', 'Operational space control', 'What to tune in a real time IK controller', 'RRT, PRM, TAMP, SLAM']],
+ ['Simulation', 'Your list', ['Basic MuJoCo and robosuite; Isaac Sim and Isaac Lab', 'Define a simple task: scene, observations, actions, reward, reset, success', 'A success check for pick and place (R6)', 'Generating data for sim to real: domain randomization, scripted or RL experts, real to sim']],
+ ['Systems design', 'Your list, Nishanth, Tesla, Nvidia', ['Draw the end to end robot learning system, collection to deployment and back', 'A pipeline for a million hours of human video; how a QC rule is shown to help the model', 'Design a robot learning system on Franka or ALOHA', 'Which sensors, how to teleop', 'How to validate data collection', 'Debugging a policy that does not work: replay training data, check normalization and action spaces, overfit one episode, check latency and control rate', 'Clarify latency, data volume, online vs offline, failure modes first', 'Laundry folding from demonstrations (Nishanth)']],
+ ['Research and behavioral', 'Alisa, Nishanth, Tesla, Nvidia', ['Deep dive on one paper: method, design choices, ablations, what you would change, how it scales', 'Why you chose your projects and what you learned', 'Where the field is going', '5, 10, and 20 minute talk versions, ending on the role', 'STAR or STAR L stories mapped to common questions']]
+];
+
+let DATA = null;
+const byId = {};
+
+function renderRoute() {
+ if (!DATA) return;
+ let tot = 0, all = 0;
+ $('route').style.setProperty('--n', DATA.stages.length);
+ $('route').innerHTML = DATA.stages.map((s, i) => {
+  const n = s.problems.length, d = s.problems.filter(p => ticks[p.id]).length; tot += d; all += n;
+  return `<li><a href="#s${i}"><span class="dot"><i style="height:${d / n * 100}%"></i><span>${i}</span></span><span><b>${esc(s.short)}</b><small>${d} of ${n}</small></span></a></li>`;
+ }).join('');
+ $('tot').textContent = tot; $('totn').textContent = all;
+ document.querySelectorAll('.chip[data-id]').forEach(c => c.classList.toggle('done', !!ticks[c.dataset.id]));
+}
+
+function renderCoverage() {
+ $('mix').innerHTML = MIX.map((m, i) => `<div style="width:${m[1]}%;background:color-mix(in srgb,var(--ink) ${100 - i * 16}%,var(--acc))">${m[1] >= 15 ? m[1] + '%' : ''}</div>`).join('');
+ $('mixkey').innerHTML = MIX.map(m => `<span>${esc(m[0])} ${m[1]}%</span>`).join('');
+ $('coverage').innerHTML = COVER.map(c => `<div class="cov"><h3>${esc(c[0])}</h3><div class="chips">${c[1].map(x => `<a class="chip" data-id="${esc(x[1])}" href="#${pid(x[1])}">${esc(x[0])} <em>${esc(x[1])}</em></a>`).join('')}</div></div>`).join('');
+ $('rounds').innerHTML = ROUNDS.map(r => `<li><span class="kind"><b>${esc(r[0])}</b>${esc(r[1])}</span><div>${esc(r[2])}<div class="chips">${r[3].map(x => x[1] === 'bank' ? `<a class="chip" href="#bank">${esc(x[0])}</a>` : `<a class="chip" data-id="${esc(x[1])}" href="#${pid(x[1])}">${esc(x[0])} <em>${esc(x[1])}</em></a>`).join('')}</div></div></li>`).join('');
+ $('fast').innerHTML = FAST.map(f => `<li><span>${f[1] ? `<a href="#${pid(f[1])}">${esc(f[0])}</a>` : esc(f[0])}</span></li>`).join('');
+ $('bank').innerHTML = BANK.map(b => `<div class="card"><h3>${esc(b[0])}</h3><small>${esc(b[1])}</small><ul>${b[2].map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+}
+
+function renderStages() {
+ $('stages').innerHTML = DATA.stages.map((s, i) => `<section class="band rule" id="s${i}"><div class="wrap">
+  <div class="shead"><div><h2><span class="n">${i}</span>${esc(s.title)}</h2><div class="smd">${mdr(s.md)}</div><div class="stagenb"><a href="${NB(i, s, 'practice')}">Open stage ${i} in Colab</a><a href="${NB(i, s, 'solutions')}">Solutions</a></div></div>
+  <div class="side"><h3>Study with</h3><ul class="res">${(RES[i] || []).map(r => `<li>${r[0]}${r[1] ? `<span>${esc(r[1])}</span>` : ''}</li>`).join('')}</ul></div></div>
+  ${s.problems.map(p => { byId[p.id] = p; return `<article class="prob${ticks[p.id] ? ' isdone' : ''}" id="${pid(p.id)}">
+   <div class="pmeta"><span class="pid">${esc(p.id)}</span><h3>${esc(p.title)}</h3><label class="tick"><input type="checkbox" data-id="${esc(p.id)}" ${ticks[p.id] ? 'checked' : ''}> Can write it cold</label></div>
+   <div><div class="pmd">${mdr(p.md)}</div>
+   <details class="codebox" data-id="${esc(p.id)}"><summary>Starter code, tests, and solution</summary>
+    <div class="tabs"><button data-v="starter" aria-pressed="true">Starter</button><button data-v="tests" aria-pressed="false">Tests</button><button data-v="solution" aria-pressed="false">Solution</button><span class="sp"></span><button class="cp">Copy</button><button class="cp2">Copy starter + tests</button></div>
+    <pre></pre></details></div></article>`; }).join('')}
+ </div></section>`).join('');
+}
+
+function showView(box, v) {
+ const p = byId[box.dataset.id]; box.dataset.v = v;
+ box.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+ const pre = box.querySelector('pre');
+ const old = box.querySelector('.hidden-sol'); if (old) old.remove();
+ if (v === 'solution' && !box.dataset.revealed) {
+  pre.hidden = true;
+  const d = document.createElement('div'); d.className = 'hidden-sol';
+  d.innerHTML = 'Try it first. <button class="reveal">Show solution</button>';
+  pre.after(d); return;
+ }
+ pre.hidden = false; pre.innerHTML = hl(p[v]);
+}
+
+async function copyText(btn, text) {
+ const orig = btn.textContent;
+ try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; } catch (e) { btn.textContent = 'Select and copy'; }
+ setTimeout(() => { btn.textContent = orig; }, 1500);
+}
+
+document.addEventListener('toggle', e => { const b = e.target; if (b.matches && b.matches('details.codebox[data-id]') && b.open && !b.dataset.v) showView(b, 'starter'); }, true);
+document.addEventListener('click', e => {
+ const t = e.target.closest('button'); if (!t) return;
+ const box = t.closest('details.codebox[data-id]');
+ if (box && t.dataset.v) showView(box, t.dataset.v);
+ else if (box && t.classList.contains('reveal')) { box.dataset.revealed = '1'; showView(box, 'solution'); }
+ else if (box && t.classList.contains('cp')) { const p = byId[box.dataset.id], v = box.dataset.v || 'starter'; copyText(t, v === 'solution' && !box.dataset.revealed ? p.starter : p[v]); }
+ else if (box && t.classList.contains('cp2')) { const p = byId[box.dataset.id]; copyText(t, p.starter + '\n\n' + p.tests); }
+ else if (t.dataset.src === 'helpers' && DATA) copyText(t, DATA.helpers);
+});
+document.addEventListener('change', e => {
+ const id = e.target.dataset && e.target.dataset.id; if (!id || e.target.type !== 'checkbox') return;
+ if (e.target.checked) ticks[id] = true; else delete ticks[id];
+ save(); e.target.closest('.prob').classList.toggle('isdone', e.target.checked); renderRoute();
+});
+$('reset').addEventListener('click', () => { ticks = {}; save(); document.querySelectorAll('.prob input[type=checkbox]').forEach(x => { x.checked = false; x.closest('.prob').classList.remove('isdone'); }); renderRoute(); });
+$('copymock').addEventListener('click', e => copyText(e.target, $('mock').textContent));
+
+let dl = null, zip = null;
+Promise.all(['nb_practice.json', 'nb_solutions.json'].map(f => fetch(f).then(r => { if (!r.ok) throw new Error(f); return r.text(); })))
+ .then(([a, b]) => { if (!window.JSZip) throw new Error('JSZip'); const z = new JSZip(); z.file('ml_practice.ipynb', a); z.file('ml_practice_solutions.ipynb', b); return z.generateAsync({ type: 'blob', compression: 'DEFLATE' }); })
+ .then(b => { zip = b; }).catch(() => { zip = false; });
+const C = window.claude;
+(C && C.use ? C.use('downloads') : Promise.resolve(null)).then(x => { dl = x; }).catch(() => {});
+$('dl').addEventListener('click', () => {
+ const m = $('dlmsg');
+ if (!dl) { m.textContent = 'Downloads work when this page is open in claude.ai. The two notebooks are also attached in the chat where this page was made.'; return; }
+ if (zip === false) { m.textContent = 'Could not prepare the zip here. The two notebooks are also attached in the chat where this page was made.'; return; }
+ if (!zip) { m.textContent = 'Still preparing the file, try again in a moment.'; return; }
+ dl.save({ filename: 'ml_practice_notebooks.zip', data: zip })
+  .then(() => { m.textContent = 'Saved. Unzip, then upload ml_practice.ipynb to Colab.'; })
+  .catch(err => { const c = err && err.code; m.textContent = c === 'declined' ? 'Download cancelled.' : c === 'rate_limited' ? 'A save prompt is already open.' : c === 'host_unavailable' ? 'This app cannot save files; open the page in a browser.' : 'Download is not available in this view.'; });
+});
+
+renderCoverage();
+fetch('problems.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+ DATA = d; renderStages(); renderRoute();
+ $('helperpre').innerHTML = hl(d.helpers);
+ const h = location.hash.slice(1);
+ if (/^[A-Za-z0-9-]+$/.test(h)) { const el = document.getElementById(h); if (el) el.scrollIntoView(); }
+}).catch(() => { $('stages').innerHTML = '<section class="band rule"><div class="wrap"><p class="foot">Could not load the problems. Reload the page; the notebooks in the chat have the same content.</p></div></section>'; });
+window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (/^[A-Za-z0-9-]+$/.test(h)) { const el = document.getElementById(h); if (el) el.scrollIntoView(); } });
+}
+</script>
+
+</body></html>
