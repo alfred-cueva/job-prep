@@ -7,3 +7,6 @@ __pycache__/
 autopilot.ipynb
 tesla_kmeans_interview_prep.ipynb
 fk_ik.png
+
+# A separate course repo (its own git remote): never part of this one
+fa-cs4644-7643/
