@@ -1,6 +1,6 @@
 # ML Coding Interview Practice (NumPy only)
 
-88 problems in the order of your roadmap: NumPy → classical ML → backprop → convolutions → attention → full transformer and LLM pieces → RL → generative models → robotics → LeetCode → practical coding.
+97 problems in the order of your roadmap: NumPy → classical ML → backprop → convolutions → attention → full transformer and LLM pieces → RL → generative models → robotics → LeetCode → practical coding.
 
 Sources for what is included: your 34 topic list, your Optimus/Autopilot Colab, the reported Tesla k means round and other reported OpenAI, Tesla, Google DeepMind, and Nvidia rounds, [Nishanth Kumar's guide](https://nishanthjkumar.com/blog/2026/Navigating-the-Industry-Job-Search-as-a-Robotics-PhD-in-2026/) (about half his interviews were NumPy/PyTorch coding), [Silvia Sapora's guide](https://silviasapora.github.io/blog/ml-interviews.html), [Alisa Liu's notes](https://alisawuffles.github.io/blog/job-search/), [Yuan Meng's MLE notes](https://www.yuan-meng.com/posts/mle_interviews/), your robotics prep list, and the 1point3acres previews. Problems marked **E**, **R**, **L**, or **P** are additions from those guides; **#n** matches your topic list.
 

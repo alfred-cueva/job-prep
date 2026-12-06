@@ -10,3 +10,8 @@ fk_ik.png
 
 # A separate course repo (its own git remote): never part of this one
 fa-cs4644-7643/
+
+# Your own trackers and translated interview notes: local only (this repo is public)
+tesla-dsa-tracker.html
+tesla-dsa-tracker (1).html
+tesla-ml-questions-codepad.html

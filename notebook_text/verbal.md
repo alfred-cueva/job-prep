@@ -26,6 +26,8 @@ Answer out loud, in 60 to 90 seconds each. Silvia: write your own flashcards ("w
 
 **Linear algebra** (Silvia): positive semi definite matrices; Jacobian and Hessian; eigenvectors and eigenvalues; inverse, determinant, singular matrices; rank, span, linear independence; null space and image; dot product and orthogonality.
 
+**Language and debugging** (Tesla): in C++, why f(char* a, char* b) cannot swap the caller's pointers (arguments are copied), so take char** and pass &s1, or take char*& references; swap the pointers, not the characters (string literals are read only); pdb (breakpoint(), p, n, s, c, l, w, up) and printing the computed index next to its bound; Python passes object references, so rebinding a parameter never changes the caller but mutating a list does.
+
 **Research and behavioral** (Alisa, Nishanth, Tesla, Nvidia): a deep dive on one paper (method, design choices, ablations, what you would change, how it scales); why you chose your projects and what you learned; where the field is going; 5, 10, and 20 minute versions of your talk, ending with how your work connects to the role; STAR (or STAR-L) stories mapped to common behavioral questions.
 
 **Mock interview prompt** (Silvia's tip, paste into Claude):
