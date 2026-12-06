@@ -25,7 +25,7 @@ Each stage notebook stands alone: code it reuses from earlier stages (`softmax`,
 | | All 86 problems | 86 | [Colab](https://colab.research.google.com/github/alfred-cueva/job-prep/blob/main/notebooks/ml_practice.ipynb) | [Colab](https://colab.research.google.com/github/alfred-cueva/job-prep/blob/main/notebooks/ml_practice_solutions.ipynb) |
 <!-- /stages -->
 
-Every test cell prints `PASS`, `FAIL`, `TODO`, or `ERROR`; `summary()` is the scoreboard. E16 is a debugging problem: its starter runs but is wrong, so its test fails until you fix it.
+Every problem is laid out like a real interview file: its prompt is the docstring at the top of the code (Problem, Example, timed stages, clarifying questions with the answers to assume), followed by stubs that raise `NotImplementedError("stage N")`. Every test prints `PASS`, `FAIL`, `ERROR`, or `----` for a stage not started; `summary()` is the scoreboard. E16 is a debugging problem: its starter runs but is wrong, so its test fails until you fix it.
 
 ## How it fits together
 
@@ -35,7 +35,8 @@ Every test cell prints `PASS`, `FAIL`, `TODO`, or `ERROR`; `summary()` is the sc
 | `notebook_text/` | Intro and verbal-bank text for the all-in-one notebook. | yes |
 | `site/index.html` | The study page. | yes |
 | `build.py` | Writes `notebooks/`, `site/*.json`, and the table above. | |
-| `check.py` | Runs every notebook: solutions must all PASS, practice must all be TODO (E16 FAILs on purpose). | |
+| `lint.py` | The problem layout rules (problem `#5` is the reference). | |
+| `check.py` | Runs `lint.py`, then every notebook: solutions must all PASS, practice must all print `----` (E16 FAILs on purpose). | |
 | `notebooks/`, `site/*.json` | Generated. | no |
 
 ## Adding or changing a problem

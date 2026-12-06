@@ -18,9 +18,10 @@ Only numpy is needed. Problems are NumPy / pure Python by design (no torch), so 
 - Edit `problems.json`, `notebook_text/`, or `site/index.html`. Never hand-edit `notebooks/` or `site/*.json`: `build.py` overwrites them.
 - Run `build.py` then `check.py` after any change. `check.py` must print ALL OK before committing or publishing.
 - Every problem's top-level names (functions, classes, test helpers) must be unique across all problems: the all-in-one notebook runs every cell in one namespace, and `build.py` resolves each stage notebook's dependencies by name.
-- Starters raise `NotImplementedError` so practice tests report TODO. E16 is the exception (buggy code to debug); add any similar problem to `PRACTICE_FAILS` in `check.py`.
+- Every problem uses one layout, enforced by `lint.py` (run by `check.py`); problem `#5` is the reference. The starter opens with the prompt as a docstring (`PROBLEM:` line, then Problem, Example, Implementation with `1) (15 min) ...` stages, and clarifying questions with assumed answers), then numpy-style stubs that raise `NotImplementedError("stage N")`. The solution repeats the docstring, then the code with `# ---- stage N` markers and a talk track. Tests hold `CASES_<ID>` with hand-checked answers and `test_<id>_stage<N>_<what>` functions. `md` is only a short page summary.
+- Practice tests print `----` (stage not started). E16 is the exception (buggy code to debug); add any similar problem to `PRACTICE_FAILS` in `lint.py`.
 - Tests compare against a slow reference or a closed form, never against the solution function, and every test cell ends with `run(test_x)`.
-- No em dashes in problem text.
+- No em or en dashes in problem text.
 
 ## Publishing the page
 

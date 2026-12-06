@@ -67,6 +67,14 @@ def top_defs(src):
     return out
 
 
+def strip_doc(src):
+    """Drop a leading module docstring: dependency cells only need the code."""
+    body = ast.parse(src).body
+    if body and isinstance(body[0], ast.Expr) and isinstance(getattr(body[0], "value", None), ast.Constant):
+        return "\n".join(src.split("\n")[body[0].end_lineno:]).lstrip("\n")
+    return src
+
+
 def used_names(src):
     return {n.id for n in ast.walk(ast.parse(src)) if isinstance(n, ast.Name)}
 
@@ -80,7 +88,7 @@ def earlier_deps(d, stage_idx, helper_names):
         for p in s["problems"]:
             order += 1
             for name in top_defs(p["solution"]):
-                owner[name] = (order, p["id"], p["solution"])
+                owner[name] = (order, p["id"], strip_doc(p["solution"]))
             for name, seg in top_defs(p["tests"]).items():
                 if not name.startswith("test_"):
                     owner.setdefault(name, (order, p["id"] + " tests", seg))
@@ -123,7 +131,7 @@ def main():
         for i, s in enumerate(d["stages"]):
             other = "solutions" if kind == "practice" else "practice"
             head = (f"# {s['title']} ({kind})\n\nStage {i} of the [NumPy to Transformers](https://claude.ai/artifact/1EzVmP64UePwD2xQSxZyzr) roadmap. "
-                    f"Run the helper cell, then work top to bottom. Each test cell prints PASS, FAIL, TODO, or ERROR. "
+                    f"Run the helper cell, then work top to bottom. Each test cell prints PASS, FAIL, ERROR, or ---- for a stage you have not started. The full prompt for each problem is the docstring at the top of its code cell. "
                     f"File → Save a copy in Drive keeps your work. [Open the {other}]({COLAB}{stage_path(i, s, other)}).")
             cells = [md(head), code(d["helpers"])]
             deps = earlier_deps(d, i, helper_names)

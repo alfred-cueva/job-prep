@@ -2,9 +2,9 @@
 
     python3 check.py
 
-Solutions notebooks: every test must PASS. Practice notebooks: every test must be TODO, except
+Solutions notebooks: every test must PASS. Practice notebooks: every test must print ---- (stage not started), except
 problems listed in PRACTICE_FAILS (their starter is buggy code on purpose, so the test FAILs).
-Also checks ids are unique and no em dashes reached the problem text.
+Also runs lint.py (the problem layout rules) and checks ids are unique.
 """
 import contextlib
 import io
@@ -14,8 +14,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-PRACTICE_FAILS = {"E16"}
-STATUS = re.compile(r"^(PASS|FAIL|TODO|ERROR)\s+(test_\w+)")
+from lint import PRACTICE_FAILS, lint_bank
+STATUS = re.compile(r"^(PASS|FAIL|----|ERROR)\s+(test_\w+)")
 
 
 def run(path):
@@ -41,9 +41,12 @@ def main():
     if dup:
         print("duplicate ids:", dup); ok = False
     for s in d["stages"]:
-        for p in [s] + s["problems"]:
-            if "—" in p.get("md", "") + p.get("title", ""):
-                print("em dash in", p.get("id", s["short"])); ok = False
+        if "\u2014" in s["md"] + s["title"] or "\u2013" in s["md"] + s["title"]:
+            print("em or en dash in stage", s["short"]); ok = False
+    for pid, es in lint_bank(d).items():
+        ok = False
+        for e in es:
+            print(f"LINT {pid}: {e}")
     fail_tests = set()
     for s in d["stages"]:
         for p in s["problems"]:
@@ -55,7 +58,7 @@ def main():
         res, out = run(path)
         bad = [(st, t) for st, t in res
                if (kind == "solutions" and st != "PASS")
-               or (kind == "practice" and st != "TODO" and not (st == "FAIL" and t in fail_tests))]
+               or (kind == "practice" and st != "----" and not (st == "FAIL" and t in fail_tests))]
         if "CELL ERROR" in out:
             bad.append(("CELL ERROR", ""))
         if not res:

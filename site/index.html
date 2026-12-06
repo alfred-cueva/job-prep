@@ -135,7 +135,7 @@ pre .k{color:var(--acc);font-weight:500}
 <ol>
 <li>Open a stage in Colab with its button below, or all problems in one notebook. Code a stage reuses from earlier stages is preloaded.</li>
 <li>File → Save a copy in Drive keeps your work. Run the helper cell first.</li>
-<li>Each test cell prints PASS, FAIL with the failing check, TODO, or ERROR. <code>summary()</code> at the end is the scoreboard.</li>
+<li>Every problem is laid out like a real interview file: the prompt is the docstring at the top (Problem, Example, timed stages, clarifying questions with the answers to assume), then stubs that raise <code>NotImplementedError("stage N")</code>. Work stage by stage. Each test prints PASS, FAIL with the failing check, ERROR, or <code>----</code> for a stage you have not started. <code>summary()</code> at the end is the scoreboard.</li>
 <li>Or work from this page: open any problem's code, copy the starter and tests into a cell after the helper below.</li>
 <li>AI autocomplete off, timer on. Most reported rounds are 45 minutes.</li>
 </ol>
@@ -316,11 +316,11 @@ function renderStages() {
  $('stages').innerHTML = DATA.stages.map((s, i) => `<section class="band rule" id="s${i}"><div class="wrap">
   <div class="shead"><div><h2><span class="n">${i}</span>${esc(s.title)}</h2><div class="smd">${mdr(s.md)}</div><div class="stagenb"><a href="${NB(i, s, 'practice')}">Open stage ${i} in Colab</a><a href="${NB(i, s, 'solutions')}">Solutions</a></div></div>
   <div class="side"><h3>Study with</h3><ul class="res">${(RES[i] || []).map(r => `<li>${r[0]}${r[1] ? `<span>${esc(r[1])}</span>` : ''}</li>`).join('')}</ul></div></div>
-  ${s.problems.map(p => { byId[p.id] = p; return `<article class="prob${ticks[p.id] ? ' isdone' : ''}" id="${pid(p.id)}">
+  ${s.problems.map(p => { byId[p.id] = p; const m = /^\s*"""\n?([\s\S]*?)"""/.exec(p.starter); p.prompt = m ? m[1].replace(/\s+$/, '') + '\n' : p.md; return `<article class="prob${ticks[p.id] ? ' isdone' : ''}" id="${pid(p.id)}">
    <div class="pmeta"><span class="pid">${esc(p.id)}</span><h3>${esc(p.title)}</h3><label class="tick"><input type="checkbox" data-id="${esc(p.id)}" ${ticks[p.id] ? 'checked' : ''}> Can write it cold</label></div>
    <div><div class="pmd">${mdr(p.md)}</div>
-   <details class="codebox" data-id="${esc(p.id)}"><summary>Starter code, tests, and solution</summary>
-    <div class="tabs"><button data-v="starter" aria-pressed="true">Starter</button><button data-v="tests" aria-pressed="false">Tests</button><button data-v="solution" aria-pressed="false">Solution</button><span class="sp"></span><button class="cp">Copy</button><button class="cp2">Copy starter + tests</button></div>
+   <details class="codebox" data-id="${esc(p.id)}"><summary>Prompt, starter code, tests, and solution</summary>
+    <div class="tabs"><button data-v="prompt" aria-pressed="true">Prompt</button><button data-v="starter" aria-pressed="false">Starter</button><button data-v="tests" aria-pressed="false">Tests</button><button data-v="solution" aria-pressed="false">Solution</button><span class="sp"></span><button class="cp">Copy</button><button class="cp2">Copy starter + tests</button></div>
     <pre></pre></details></div></article>`; }).join('')}
  </div></section>`).join('');
 }
@@ -336,7 +336,7 @@ function showView(box, v) {
   d.innerHTML = 'Try it first. <button class="reveal">Show solution</button>';
   pre.after(d); return;
  }
- pre.hidden = false; pre.innerHTML = hl(p[v]);
+ pre.hidden = false; pre.innerHTML = v === 'prompt' ? esc(p.prompt) : hl(p[v]);
 }
 
 async function copyText(btn, text) {
@@ -345,13 +345,13 @@ async function copyText(btn, text) {
  setTimeout(() => { btn.textContent = orig; }, 1500);
 }
 
-document.addEventListener('toggle', e => { const b = e.target; if (b.matches && b.matches('details.codebox[data-id]') && b.open && !b.dataset.v) showView(b, 'starter'); }, true);
+document.addEventListener('toggle', e => { const b = e.target; if (b.matches && b.matches('details.codebox[data-id]') && b.open && !b.dataset.v) showView(b, 'prompt'); }, true);
 document.addEventListener('click', e => {
  const t = e.target.closest('button'); if (!t) return;
  const box = t.closest('details.codebox[data-id]');
  if (box && t.dataset.v) showView(box, t.dataset.v);
  else if (box && t.classList.contains('reveal')) { box.dataset.revealed = '1'; showView(box, 'solution'); }
- else if (box && t.classList.contains('cp')) { const p = byId[box.dataset.id], v = box.dataset.v || 'starter'; copyText(t, v === 'solution' && !box.dataset.revealed ? p.starter : p[v]); }
+ else if (box && t.classList.contains('cp')) { const p = byId[box.dataset.id], v = box.dataset.v || 'prompt'; copyText(t, v === 'solution' && !box.dataset.revealed ? p.starter : p[v]); }
  else if (box && t.classList.contains('cp2')) { const p = byId[box.dataset.id]; copyText(t, p.starter + '\n\n' + p.tests); }
  else if (t.dataset.src === 'helpers' && DATA) copyText(t, DATA.helpers);
 });

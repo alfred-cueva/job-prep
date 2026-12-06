@@ -8,8 +8,8 @@ One notebook per stage is in the [repo](https://github.com/alfred-cueva/job-prep
 
 **How to use**
 1. Run the helper cell once.
-2. For each problem, fill in every function that raises `NotImplementedError`, then run the test cell below it. It prints `PASS`, `FAIL` (with the failing check), `TODO`, or `ERROR` (with a traceback).
-3. Later problems reuse earlier functions (`softmax`, `conv2d_forward`, `causal_mask`, `multi_head_attention`, ...). If a later test says TODO, an earlier function may be missing.
+2. Each problem's code cell opens with its prompt as a docstring, laid out like a real interview file: Problem, Example, Implementation (timed stages), and clarifying questions with the answers to assume. Work one stage at a time: fill in the functions that raise `NotImplementedError("stage N")`, then run the test cell below. It prints `PASS`, `FAIL` (with the failing check), `ERROR` (with a traceback), or `----` for a stage you have not started.
+3. Later problems reuse earlier functions (`softmax`, `conv2d_forward`, `causal_mask`, `multi_head_attention`, ...). If a later test says `----`, an earlier function may be missing.
 4. Run `summary()` at the end for a scoreboard.
 5. Practice with AI autocomplete turned off (Alisa: "you will underestimate your reliance otherwise"), and time yourself: most reported rounds are 45 minutes.
 
