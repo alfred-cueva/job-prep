@@ -5,11 +5,12 @@ The role is a senior ML robotics engineer on a dexterity team, so expect the cod
 | Area | Mocks |
 |---|---|
 | Imitation learning | **M1** debug a BC pipeline that fails on the robot, **M2** action chunk dataset, **M17** teacher to student distillation with DAgger |
-| Diffusion | **M13** train and sample a small diffusion policy (schedule, eps network, DDPM and DDIM) |
-| RL | **M15** PPO for reaching (tanh squashed Gaussian, GAE with truncation, clipped loss), **M17** privileged teacher |
+| RL for manipulation | **M23** REINFORCE in PyTorch (Gaussian policy, padded episodes, baselines, gradient variance), **M15** PPO for reaching (tanh squashed Gaussian, GAE with truncation, clipped loss), **M20** RL with optimizer demos (residual policy, BC regularized PPO), **M19** one human video to an RL tracking task (track cleanup, tracking reward, randomization curriculum), **M17** privileged teacher |
+| Diffusion | **M13** train and sample a small diffusion policy (schedule, eps network, DDPM and DDIM), **M21** steer sampling with differentiable contact and collision costs |
 | VLAs | **M18** flow matching action head on a frozen backbone with LoRA, **M14** action tokens (binning, DCT compression) |
 | Kinematics | **M16** spatial FK and full pose IK, batched |
-| Then | **M3** multimodal policy, the contact rich set M10 to M12, and the rest |
+| Contact rich control | **M22** LQR around a pushing plan with randomized smoothing, **M10** contact from F/T, **M11** pivoting statics, **M12** hand retargeting |
+| Then | **M3** multimodal policy and the rest |
 
 ## How to run this mock (45 minutes)
 
@@ -17,7 +18,7 @@ The role is a senior ML robotics engineer on a dexterity team, so expect the cod
 |---|---|---|
 | 0 to 3 | Intros | A 30 second summary of what you build |
 | 3 to 15 | Implementation experience: robot systems, then ML systems | Concrete numbers, what broke, what you changed |
-| 15 to 42 | One coding problem below (M1 to M9) | Clarifying first, a plan out loud, working code, testing it, debugging calmly |
+| 15 to 42 | One coding problem below | Clarifying first, a plan out loud, working code, testing it, debugging calmly |
 | 42 to 45 | Your questions | Interest in the team's actual problems |
 
 The round is not LeetCode. Before you type, restate the problem, ask the clarifying questions in the docstring (they are graded), and say your plan in one sentence. While you code, say what you are checking. When a test fails, read the message out loud and reason from it. Treat the interviewer as a teammate: propose, ask, adjust. Use Python and PyTorch, which is what the team writes.
@@ -57,6 +58,23 @@ Have one project ready for each block, with numbers (rates, latencies, trial cou
 - Collecting dexterous demonstrations: gloves, VR teleop, retargeting human video, and what each gets wrong. (M12)
 - Domain randomization for hands: which parameters (friction, mass, latency, joint damping), how wide, and how you know it was enough.
 - Reward design for dexterous RL, and how you combine demonstrations with RL (demo augmented RL, residual RL, RL fine tuning of a BC policy).
+
+**Real to sim to real: learning from human video** (likely if the team's current direction comes up)
+- Why train in a physics simulator at all when you have human video? What does the sim give you that imitation from video does not? (M19)
+- The classic sim to real loop needs an engineer to build the sim assets, the reward, and the randomization for every task. How would you automate that from one video of a person doing the task? (M19)
+- The hand tracker and the object pose tracker are noisy. What breaks downstream, and how do you clean or down weight the reference? (M19)
+- How do you turn a human demonstration into a reward? Object trajectory tracking vs hand pose tracking, and what the policy can exploit (reward hacking). (M19)
+- Physics aware retargeting vs kinematic retargeting of fingertips: what fails when the robot hand is bigger, has fewer fingers, or the human hand penetrates the object in the tracked data? (M12, M19)
+- Which physical parameters can you estimate from the video, and which do you randomize instead? (M19)
+- How would you evaluate a policy learned from one video: on what objects and starts, and with how many trials? (M9)
+
+**From optimization to learning** (the contact rich side of the team)
+- How would you use a trajectory optimizer's plans to train an RL policy? Demo augmented RL, residual RL, reset to demo states. (M20)
+- When is a residual policy on top of a base policy (scripted, optimized, or a pretrained diffusion policy) a good idea, and when does it fail? (M20)
+- How would you make a pretrained diffusion policy respect a new obstacle or keep a contact without retraining? (M21)
+- Why does LQR around a contact rich plan fail, and how does smoothing the contact dynamics help? (M22)
+- Privileged training for sim to real with force and vision feedback: what the teacher sees, what the student sees. (M17)
+- Estimating extrinsic contact (where the held object touches the world) from vision, touch, and force together, and handling a missing modality. (M3, M10)
 
 **Dexterity specific**
 - Analytic grasp planning vs learned grasping: when each wins. (M6)
