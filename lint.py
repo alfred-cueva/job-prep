@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-PRACTICE_FAILS = {"E16"}          # starter is buggy code on purpose; no NotImplementedError stubs
+PRACTICE_FAILS = {"E16", "M1"}          # starter is buggy code on purpose; no NotImplementedError stubs
 SECTIONS = ["Problem", "Example", "Implementation", "Clarifying questions"]
 STAGE_LINE = re.compile(r"^\s*(\d+)\) \((\d+) min\) \S")
 MD_MAX = 700

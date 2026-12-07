@@ -11,7 +11,7 @@ python3 build.py    # problems.json -> notebooks/, site/*.json, README stage tab
 python3 check.py    # executes every notebook; prints ALL OK or the failing tests
 ```
 
-Only numpy is needed, plus PyTorch for R8 (preinstalled in Colab). Problems are NumPy / pure Python by design (no torch), so they run anywhere, including a fresh Colab.
+Only numpy is needed, plus PyTorch for R8 and the mock stage SRA (preinstalled in Colab). A stage can carry an extra talk through page in `notebook_text/stage_<short lowercased>.md`; build.py adds it under the stage heading. Problems are NumPy / pure Python by design (no torch), so they run anywhere, including a fresh Colab.
 
 ## Rules
 

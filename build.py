@@ -46,6 +46,9 @@ def problem_cells(p, kind):
 
 def stage_cells(i, s, kind):
     cells = [md(f"# Stage {i}: {s['title']}\n\n{s['md']}")]
+    extra = ROOT / "notebook_text" / f"stage_{s['short'].lower()}.md"
+    if extra.exists():
+        cells.append(md(extra.read_text()))
     for p in s["problems"]:
         cells += problem_cells(p, kind)
     return cells
