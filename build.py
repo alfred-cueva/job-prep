@@ -38,6 +38,18 @@ def stage_path(i, s, kind):
     return f"notebooks/{kind}/{i:02d}_{s['short'].lower()}.ipynb"
 
 
+STUB = re.compile(r'^(\s*)raise NotImplementedError\("stage (\d+)"\)', re.M)
+
+
+def mark_starter(src):
+    """Practice code: a '##### CODE HERE #####' line above each stub, or one DEBUG banner after the
+    docstring when the starter is buggy code to fix (E16, M1)."""
+    if STUB.search(src):
+        return STUB.sub(lambda m: f"{m[1]}##### CODE HERE (stage {m[2]}) #####\n{m[0]}", src)
+    end = src.index('\n"""\n', 3) + 5
+    return src[:end] + "##### DEBUG HERE: the code below runs but has bugs. Fix them in place. #####\n" + src[end:]
+
+
 def problem_cells(p, kind):
     return [md(f"## {p['id']} · {p['title']}\n\n{p['md']}"),
             code(p["starter"] if kind == "practice" else p["solution"]),
@@ -115,6 +127,9 @@ def earlier_deps(d, stage_idx, helper_names):
 # ------------------------------------------------------------------ build
 def main():
     d = json.loads((ROOT / "problems.json").read_text())
+    for s in d["stages"]:
+        for p in s["problems"]:
+            p["starter"] = mark_starter(p["starter"])
     intro = (ROOT / "notebook_text/intro.md").read_text()
     verbal = (ROOT / "notebook_text/verbal.md").read_text()
     helper_names = set(top_defs(d["helpers"])) | {"np", "traceback"}
