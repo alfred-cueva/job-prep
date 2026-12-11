@@ -271,7 +271,9 @@ const ROUNDS = [
  ['Nvidia', 'Design', 'A data pipeline for a million hours of human video: ingest, process, QC, and tie data quality to model performance. How do you know a QC rule helped?', [['Verbal bank', 'bank']]],
  ['Nvidia', 'Research', 'Deep dive on one of your papers. Same prep as the Tesla research chat.', [['Verbal bank', 'bank']]],
  ['Nvidia', 'Coding', 'Multi head self attention from scratch, with the same FLOPs and memory follow ups as Tesla.', [['Multi head', '#25'], ['FLOPs and memory', 'E15']]],
- ['Nvidia', 'Robotics coding', 'From a slide of a 3 link planar arm, p = f(θ1, θ2, θ3) and its 2 × 3 Jacobian: a PyTorch autograd warm up, forward kinematics and the Jacobian, IK with the pseudo inverse, then IK with Adam through autograd.', [['3 link arm IK', 'R8']]]
+ ['Nvidia', 'Robotics coding', 'From a slide of a 3 link planar arm, p = f(θ1, θ2, θ3) and its 2 × 3 Jacobian: a PyTorch autograd warm up, forward kinematics and the Jacobian, IK with the pseudo inverse, then IK with Adam through autograd.', [['3 link arm IK', 'R8']]],
+ ['Samsung Research America', 'Coding screen', 'Two files: given building blocks (a CNN for 64 × 64 frames, a transformer layer, an MLP) and a TransformerPolicy whose __init__ lists its modules as comments and whose forward is only a docstring. Build the encoders, feature projection, sinusoidal positional embedding, and transformer, then map 10 frames of images and states to one action.', [['Transformer policy', 'S1']]],
+ ['Skild AI', 'Coding screen', 'One file with a given residual conv encoder and decoder: finish a VAE (latent size from the conv arithmetic, mu and logvar heads, reparameterization, loss, sampling), then a VQ-VAE on the same encoder and decoder (codebook, nearest code, straight through gradient, commitment loss).', [['VAE and VQ-VAE', 'S2']]]
 ];
 
 const MIX = [['Coding', 50], ['ML design', 15], ['Conceptual', 15], ['Research', 10], ['Behavioral', 10]];
